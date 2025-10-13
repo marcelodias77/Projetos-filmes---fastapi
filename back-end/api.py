@@ -32,4 +32,4 @@ def catalogo():
             "Ano": filme[3],
             "Avaliação": filme[4]
             })
-    return {"Filmes": lista}
+    return {"filmes": lista}
