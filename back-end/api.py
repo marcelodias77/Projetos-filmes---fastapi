@@ -19,3 +19,17 @@ app = FastAPI(title="Gerenciador de Filmes")
 @app.get("/")
 def home():
     return {"Mensagem": "Bem-vindo ao gerenciador de filmes"}
+
+@app.get("/filmes")
+def catalogo():
+    filmes = funcao.listar_movies()
+    lista = []
+    for filme in filmes:
+        lista.append({ 
+            "Id": filme[0],
+            "Titulo": filme[1],
+            "Genero": filme[2],
+            "Ano": filme[3],
+            "Avaliação": filme[4]
+            })
+    return {"Filmes": lista}
