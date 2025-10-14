@@ -12,7 +12,7 @@ st.set_page_config(page_title="Gerenciador de Filmes", page_icon="🎬")
 st.title("🍿 Gerenciador de Filmes")
 
 #Menu lateral sidebar
-menu = st.sidebar.radio ("Navegação", {"Catalogo", "Adicionar Filme"})
+menu = st.sidebar.radio ("Navegação", {"Catalogo", "Adicionar Filme", "Atualizar Filme"})
 
 if menu == "Catalogo":
     st.subheader("Todos os filmes disponiveis 😲")
@@ -41,3 +41,20 @@ elif menu == "Adicionar Filme":
             st.success("Filme adicionado com sucesoo!")
         else:
             st.error("Erro ao adicionar o filme")
+
+elif menu == "Atualizar Filme":
+    st.subheader("Atualizar Filme")
+    id_filme = st.number_input("ID do filme a atualizar", min_value=1, step=1)
+    nova_avaliacao = st.number_input("Nova avaliação", min_value=0, max_value=10)
+    if st.button("Atualizar"):
+        
+        dados = {"nova_avaliacao": nova_avaliacao}
+        response = requests.put(f"{API_url}/filmes/{id_filme}", params=dados)
+        if response.status_code == 200:
+            data = response.json()
+            if "erro" in data:
+                st.warning(data["erro"])
+            else:
+                st.success("Filme atualizado com sucesso")
+        else: 
+            st.error("Erro ao atualizar filme")

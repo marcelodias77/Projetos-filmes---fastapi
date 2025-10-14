@@ -38,3 +38,13 @@ def catalogo():
 def adicionar_filme(titulo: str, genero: str, ano: int, avaliacao: float):
     funcao.criar_filme(titulo, genero, ano, avaliacao)
     return {"Mensagem": "Filme adicionado com sucesso"}
+
+@app.put("/filmes/{id_filme}")
+def atualizar_filme(id_filme: int, nova_avaliacao: float):
+    filmes = funcao.buscar_movies(id_filme)
+    if filmes:
+        funcao.atualizar_filme(id_filme, nova_avaliacao)
+        return {"Mensagem": "Filme atualizado com sucesso"}
+    else:
+        return {"Erro": "Filme não encontrado"}
+    

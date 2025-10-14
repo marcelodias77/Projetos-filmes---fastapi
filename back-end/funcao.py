@@ -58,7 +58,8 @@ def atualizar_filme(id_filme, nova_avaliacao):
     if conexao:
         try:
             cursor.execute(
-                "UPDATE movies SET avaliacao = %s WHERE id = %s", (nova_avaliacao, id_filme,)
+                "UPDATE movies SET avaliacao = %s WHERE id = %s",
+                 (nova_avaliacao, id_filme)
             )
             conexao.commit()
         except Exception as erro:
@@ -80,3 +81,19 @@ def deletar_filme(id_filme):
             print(f"Erro ao deletar o filme  : {erro}")
         finally:
             cursor.close()
+
+def buscar_movies(id_filme):
+    conexao, cursor = conectar()
+    if conexao:
+        try:
+            cursor.execute(
+                "SELECT * FROM movies WHERE id = %s", (id_filme,)
+            )
+            conexao.commit()
+            return cursor.fetchall()
+        except Exception as erro:
+            print(f"Erro ao inserir {erro}")
+            return []
+        finally:
+            cursor.close()
+            conexao.close()
